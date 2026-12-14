@@ -1,0 +1,302 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA CHAT | Private Space</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- AUTHENTICATION -->
+
+    <main class="auth-container" id="authPage">
+
+        <section class="brand-section">
+
+            <div class="logo">
+                <span>✦</span>
+                NOVA CHAT
+            </div>
+
+            <div class="brand-content">
+                <div class="badge">✧ PRIVATE CONNECTION</div>
+
+                <h1>
+                    Beyond<br>
+                    <span>Distance.</span>
+                </h1>
+
+                <p>
+                    A private space for meaningful
+                    conversations. Connect anywhere,
+                    anytime.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                NOVA CHAT © 2026
+            </div>
+
+        </section>
+
+        <section class="form-section">
+
+            <div class="form-header">
+                <h2 id="formTitle">Welcome Back</h2>
+                <p id="formDescription">
+                    Sign in to continue your conversations.
+                </p>
+            </div>
+
+            <form id="authForm">
+
+                <div class="input-group" id="nameGroup" hidden>
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Your name"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Sign In <span>↗</span>
+                </button>
+
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <div class="switch-mode">
+                <span id="switchText">Don't have an account?</span>
+                <button type="button" id="switchBtn">
+                    Create Account
+                </button>
+            </div>
+
+            <div class="secure-note">
+                <span>✧</span>
+                Your conversations are private.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- DASHBOARD -->
+
+    <main class="dashboard-container" id="dashboardPage" hidden>
+
+        <header class="dashboard-header">
+
+            <div class="logo">
+                <span>✦</span>
+                NOVA CHAT
+            </div>
+
+            <button id="logoutBtn" class="secondary-btn">
+                Sign Out ↗
+            </button>
+
+        </header>
+
+        <section class="dashboard-welcome">
+
+            <div class="badge">✧ YOUR PRIVATE UNIVERSE</div>
+
+            <h1>
+                Your space.<br>
+                <span>Your connection.</span>
+            </h1>
+
+            <p>
+                Create a private room or join someone
+                using an invitation code.
+            </p>
+
+        </section>
+
+        <section class="room-actions">
+
+            <div class="room-card">
+
+                <div class="room-icon">✦</div>
+
+                <h2>Create a Room</h2>
+
+                <p>
+                    Start a private conversation
+                    and invite someone special.
+                </p>
+
+                <button id="createRoomBtn">
+                    Create Private Room ↗
+                </button>
+
+            </div>
+
+            <div class="room-card">
+
+                <div class="room-icon">⌘</div>
+
+                <h2>Join a Room</h2>
+
+                <p>
+                    Already have an invitation code?
+                    Enter it below.
+                </p>
+
+                <form id="joinRoomForm">
+
+                    <input
+                        type="text"
+                        id="inviteCode"
+                        placeholder="Enter invitation code"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        Join Room ↗
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <p id="dashboardMessage" role="status" aria-live="polite"></p>
+
+        <footer class="dashboard-footer">
+            NOVA CHAT © 2026 · PRIVATE BY DESIGN
+        </footer>
+
+    </main>
+
+
+    <!-- CHAT ROOM -->
+
+    <main class="chat-container" id="chatPage" hidden>
+
+        <header class="chat-header">
+
+            <div class="logo">
+                <span>✦</span>
+                NOVA CHAT
+            </div>
+
+            <div class="chat-header-actions">
+
+                <button id="leaveRoomBtn" class="secondary-btn">
+                    Leave Room
+                </button>
+
+                <button
+                    type="button"
+                    id="closeRoomBtn"
+                    class="secondary-btn"
+                    hidden
+                >
+                    Close Room
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="chat-room-info">
+
+            <div>
+                <span class="badge">✧ PRIVATE ROOM</span>
+                <h2 id="roomTitle">Your Conversation</h2>
+                <p id="roomStatus">Waiting for connection...</p>
+            </div>
+
+            <button id="copyInviteBtn" class="secondary-btn">
+                Copy Invite Code
+            </button>
+
+        </section>
+
+        <section
+            class="messages-container"
+            id="messagesContainer"
+            aria-live="polite"
+        >
+
+            <div class="empty-chat" id="emptyChat">
+                <div>✧</div>
+                <h3>Your conversation starts here.</h3>
+                <p>Send your first message.</p>
+            </div>
+
+            <div id="messagesList"></div>
+
+        </section>
+
+        <form id="messageForm" class="message-form">
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Write a message..."
+                maxlength="2000"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="sendMessageBtn">
+                Send ↗
+            </button>
+
+        </form>
+
+        <p id="chatMessage" role="status" aria-live="polite"></p>
+
+    </main>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
+```
